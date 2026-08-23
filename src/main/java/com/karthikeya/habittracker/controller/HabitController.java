@@ -1,9 +1,6 @@
 package com.karthikeya.habittracker.controller;
 
-import com.karthikeya.habittracker.dto.DashboardDto;
-import com.karthikeya.habittracker.dto.HabitProgressDto;
-import com.karthikeya.habittracker.dto.HabitRequestDto;
-import com.karthikeya.habittracker.dto.HabitResponseDto;
+import com.karthikeya.habittracker.dto.*;
 import com.karthikeya.habittracker.service.HabitService;
 
 import jakarta.validation.Valid;
@@ -36,10 +33,25 @@ public class HabitController {
         return ResponseEntity.ok(habitService.getMyHabits());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<HabitResponseDto> getHabitById(@PathVariable Long id) {
+
+        return ResponseEntity.ok(habitService.getHabitById(id));
+    }
+
     @PatchMapping("/{id}/progress")
     public ResponseEntity<HabitResponseDto> updateProgress(@PathVariable Long id,@Valid @RequestBody HabitProgressDto dto) {
 
         return ResponseEntity.ok(habitService.updateProgress(id, dto.getCompletedDays()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<HabitResponseDto> updateHabit(
+            @PathVariable Long id,
+            @Valid @RequestBody HabitUpdateRequestDto dto) {
+
+        return ResponseEntity.ok(
+                habitService.updateHabit(id, dto));
     }
 
     @DeleteMapping("/{id}")

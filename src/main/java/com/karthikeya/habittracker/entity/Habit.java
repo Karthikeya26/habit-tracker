@@ -1,5 +1,6 @@
 package com.karthikeya.habittracker.entity;
 
+import com.karthikeya.habittracker.constant.enums.HabitStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,7 +25,10 @@ public class Habit {
 
     private Integer completedDays;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private HabitStatus status;
 
-    private String userEmail;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

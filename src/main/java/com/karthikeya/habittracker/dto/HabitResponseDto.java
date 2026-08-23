@@ -1,5 +1,6 @@
 package com.karthikeya.habittracker.dto;
 
+import com.karthikeya.habittracker.constant.enums.HabitStatus;
 import lombok.Builder;
 import lombok.Data;
 
@@ -17,5 +18,5 @@ public class HabitResponseDto {
 
     private Integer completedDays;
 
-    private String status;
+    private HabitStatus status;
 }
